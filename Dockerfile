@@ -3,9 +3,7 @@ FROM python:3.13-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PADDLE_PDX_CACHE_HOME=/opt/paddlex \
-    PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
+    PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
 
@@ -28,9 +26,7 @@ RUN python -m pip install --upgrade pip \
     && python -m pip install -r /app/backend/requirements.txt
 
 COPY . /app
-RUN mkdir -p /var/data /opt/paddlex \
-    && (python scripts/preload_paddle_ocr.py \
-        || echo "PaddleOCR model preload was unavailable; Tesseract and configured Gemini OCR remain available.") \
+RUN mkdir -p /var/data \
     && python -m compileall -q backend/app \
     && TRUTHSCAN_DATABASE_PATH=/tmp/truthscan-build.db \
        python -c "from backend.app.main import app; assert app.title == 'TRUTHSCAN API'" \
