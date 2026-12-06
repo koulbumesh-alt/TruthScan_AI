@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: truthscan
+    runtime: docker
+    plan: 1c-2g
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/ready
+    autoDeployTrigger: commit
+    disk:
+      name: truthscan-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: TRUTHSCAN_ENV
+        value: production
+      - key: TRUTHSCAN_DATABASE_PATH
+        value: /var/data/truthscan.db
+      - key: TRUTHSCAN_ADMIN_KEY
+        generateValue: true
+      - key: TRUTHSCAN_CACHE_TTL_SECONDS
+        value: "300"
+      - key: TRUTHSCAN_REQUEST_TIMEOUT_SECONDS
+        value: "12"
+      - key: TRUTHSCAN_MAX_ARTICLES_PER_FEED
+        value: "25"
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: META_GRAPH_VERSION
+        value: v26.0
+      - key: REDDIT_USER_AGENT
+        value: TRUTHSCAN/1.27 public-news verifier
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM_EMAIL
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USE_TLS
+        value: "true"
