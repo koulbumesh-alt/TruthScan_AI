@@ -8,6 +8,4 @@ python-dotenv>=1.0,<2.0
 python-multipart>=0.0.20,<1.0
 PyYAML>=6.0,<7.0
 Pillow>=11.0,<13.0
-paddleocr>=3.8,<4
-paddlepaddle>=3.3,<4
 yt-dlp>=2025.1.0
